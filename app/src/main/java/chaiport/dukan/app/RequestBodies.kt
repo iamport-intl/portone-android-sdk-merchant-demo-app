@@ -13,8 +13,8 @@ object RequestBodies {
     var paymentChannel = "MOMOPAY"
     var paymentMethod = "MOMOPAY_WALLET"
     var devEnvironment = DEV
-    var clientKey = CLIENT_KEY_Dev3
-    var secretKey = SECRET_KEY_Dev3
+    var clientKey = CLIENT_KEY
+    var secretKey = SECRET_KEY
     var currency = VND
     var phoneNo2 = "+919913379694"
     var phoneNo = "+848959893980"
@@ -67,7 +67,7 @@ object RequestBodies {
     )
 
     val ExistingCardDetails = PaymentDto.CardDetails(
-        token = "9452f6170b0c43389a2fadb9a3a55eda",
+        token = BuildConfig.PORTONE_SAVED_CARD_TOKEN,
         partialCardNumber = "222300******0023",
         expiryMonth = "05",
         expiryYear = "2021",

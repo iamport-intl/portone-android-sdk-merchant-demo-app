@@ -1,0 +1,16 @@
+# Copy this file to local.properties (gitignored) and fill in your own values.
+# Android Studio also writes sdk.dir into local.properties; keep that line.
+# Never commit local.properties or put real keys in source files.
+
+# PortOne client key and secret key of your merchant account (PortOne admin dashboard > Settings > API keys).
+# Use a test merchant, never production keys. The app talks to PortOne's dev environment
+# (devEnvironment = DEV in RequestBodies.kt), so the keys must come from that environment's dashboard.
+portone.clientKey=YOUR_PORTONE_CLIENT_KEY
+portone.secretKey=YOUR_PORTONE_SECRET_KEY
+
+# Optional: a saved card token of your test merchant, for the "Tokenization" checkout demo.
+portone.savedCardToken=
+
+# JitPack token with read access to the PortOne Android SDK.
+# Leave it empty if the token is already in ~/.gradle/gradle.properties: a value here takes precedence.
+authToken=
