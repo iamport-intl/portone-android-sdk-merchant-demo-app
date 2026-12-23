@@ -5,6 +5,18 @@ plugins {
     id 'kotlin-kapt'
 }
 
+// PortOne keys come from local.properties (gitignored). See local.properties.example.
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+['portone.clientKey', 'portone.secretKey'].each { key ->
+    if (!localProperties.getProperty(key)?.trim()) {
+        logger.warn("WARNING: ${key} is missing in local.properties. Checkout will fail until it is set; see local.properties.example.")
+    }
+}
+
 android {
     compileSdk 33
 
@@ -15,6 +27,10 @@ android {
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField "String", "PORTONE_CLIENT_KEY", "\"${localProperties.getProperty('portone.clientKey', '')}\""
+        buildConfigField "String", "PORTONE_SECRET_KEY", "\"${localProperties.getProperty('portone.secretKey', '')}\""
+        buildConfigField "String", "PORTONE_SAVED_CARD_TOKEN", "\"${localProperties.getProperty('portone.savedCardToken', '')}\""
     }
 
     buildTypes {

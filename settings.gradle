@@ -5,6 +5,15 @@ pluginManagement {
         mavenCentral()
     }
 }
+// The JitPack token for the PortOne SDK is read from local.properties (gitignored),
+// or from authToken in ~/.gradle/gradle.properties. Never commit it.
+def localProperties = new Properties()
+def localPropertiesFile = new File(settingsDir, 'local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+def jitpackAuthToken = localProperties.getProperty('authToken') ?: (settings.hasProperty('authToken') ? settings.authToken : '')
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
@@ -12,7 +21,7 @@ dependencyResolutionManagement {
         mavenCentral()
         maven{
             url 'https://jitpack.io'
-            credentials { username authToken }
+            credentials { username jitpackAuthToken }
         }
     }
 }
